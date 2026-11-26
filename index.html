@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlooMarai Solutions: turn your experience into intelligence</title>
+<meta name="description" content="BlooMarai helps organisations turn their experience into structured intelligence, so teams see more clearly, operate more consistently and grow with confidence. Our first product is Marai, your digital co-founder.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="BlooMarai Solutions">
+<meta property="og:description" content="Intelligence for clarity, continuity and confident growth.">
+<meta property="og:image" content="https://bloomarai.com/img/logo-h.png">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --teal:#1CF0E3; --blue:#0178EE; --deep:#07175E; --ink:#0A192F;
+  --mist:#F2F6FB; --line:#DCE5F0; --muted:#4A5A72;
+  --grad:linear-gradient(135deg,#1CF0E3 0%,#0178EE 55%,#07175E 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.12;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:92px}
+.nav img{height:46px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+.nav a{text-decoration:none;color:#fff;opacity:.85;font-weight:500;font-size:16px}
+.nav a:hover{opacity:1}
+.nav .pill{opacity:1;border:1.5px solid rgba(255,255,255,.4);padding:9px 18px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 600px at 78% 40%,rgba(1,120,238,.38),transparent 60%),
+             radial-gradient(500px 400px at 92% 10%,rgba(28,240,227,.22),transparent 60%),
+             linear-gradient(160deg,#0A192F 0%,#07175E 100%);}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px;min-height:760px;padding-top:120px;padding-bottom:100px}
+.hero h1{font-size:clamp(40px,4.6vw,62px)}
+.hero h1 span{display:block;background:linear-gradient(90deg,#1CF0E3,#5FB2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin-top:26px;font-size:20px;font-weight:300;max-width:36em;color:#D5E1F2}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none}
+.trio li{font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#E6F0FF}
+.trio b{color:var(--teal);font-weight:600}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--teal);color:var(--deep)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-line{border:1.5px solid var(--line);color:var(--deep);background:#fff}
+.mark img{width:100%;filter:drop-shadow(0 30px 60px rgba(28,240,227,.25));animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translate(-40px,40px) scale(.94)}to{opacity:1;transform:none}}
+.ghostmarks{position:absolute;inset:-10%;pointer-events:none;opacity:.06;
+  background-image:url(img/mark.png);background-size:120px auto;background-repeat:space;transform:rotate(-8deg)}
+
+/* shared */
+section{padding:120px 0}
+.lead{max-width:720px}
+.lead h2,.h2{font-size:clamp(34px,4.2vw,52px)}
+.lead p{margin-top:20px;font-size:20px;color:var(--muted);font-weight:300}
+.lead p+p{margin-top:14px}
+.kicker{display:block;font-size:16px;font-weight:600;color:var(--blue);margin-bottom:14px;letter-spacing:0}
+.dark .kicker{color:var(--teal)}
+
+/* problem */
+.problem .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.problem .big{font-size:24px;font-weight:500;color:var(--deep);margin-top:22px}
+.scatter{position:relative;aspect-ratio:1/1;max-width:480px;width:100%;justify-self:center;border-radius:36px;background:var(--mist)}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:15px;box-shadow:0 12px 30px -16px rgba(7,23,94,.35);max-width:200px;line-height:1.35}
+.chip small{display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:3px}
+.chip.a{top:7%;left:6%;transform:rotate(-4deg)}
+.chip.b{top:12%;right:5%;transform:rotate(3deg)}
+.chip.c{bottom:10%;left:7%;transform:rotate(2deg)}
+.chip.d{bottom:7%;right:6%;transform:rotate(-3deg)}
+.hub{position:absolute;left:50%;top:50%;width:34%;transform:translate(-50%,-50%)}
+.hub::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(28,240,227,.35),transparent 65%)}
+.hub img{position:relative}
+.scatter svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* approach */
+.approach{background:var(--mist)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.value{background:#fff;border-radius:24px;padding:36px 32px;border-top:5px solid var(--line)}
+.value:nth-child(1){border-color:var(--teal)}
+.value:nth-child(2){border-color:var(--blue)}
+.value:nth-child(3){border-color:var(--deep)}
+.value h3{font-size:28px}
+.value p{margin-top:12px;color:var(--muted)}
+.together{margin-top:48px;max-width:820px;font-size:20px;font-weight:300;color:var(--ink)}
+
+/* why */
+.why{background:var(--ink);color:#fff}
+.why .lead p{color:#B9C8DE}
+.contrast{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.pair{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.pair div{padding:24px 26px}
+.pair .was{color:#93A4BE;font-size:16px}
+.pair .was s{text-decoration-color:rgba(255,255,255,.3)}
+.pair .now{background:linear-gradient(135deg,rgba(28,240,227,.16),rgba(1,120,238,.22));font-size:19px;font-weight:500}
+.pair small{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--teal)}
+.pair .was small{color:#7F90AA}
+.why .after{margin-top:44px;font-size:20px;font-weight:300;color:#D5E1F2;max-width:820px}
+
+/* products */
+.path{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:60px;align-items:stretch}
+.card{position:relative;border-radius:30px;padding:46px}
+.card.now{background:var(--grad);color:#fff;box-shadow:0 30px 60px -20px rgba(1,120,238,.45);display:grid;grid-template-columns:1fr;gap:0}
+.card.next{background:#fff;border:2px dashed #B9C9DD;display:flex;flex-direction:column}
+.tag{display:inline-block;align-self:flex-start;justify-self:start;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px}
+.now .tag{background:rgba(255,255,255,.18)}
+.next .tag{background:var(--mist);color:var(--muted)}
+.card h3{font-size:46px;margin-top:20px}
+.card .tagline{font-size:22px;font-weight:500;margin-top:4px}
+.next h3{font-size:30px;color:var(--deep)}
+.card p{margin-top:14px;font-size:18px}
+.now p{color:#EAF4FF;max-width:40em}
+.next p{color:var(--muted)}
+.card .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.now .btn{background:#fff;color:var(--deep)}
+.covers{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none}
+.covers li{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
+.next ul{margin-top:18px;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:17px}
+.next li{padding-left:22px;position:relative}
+.next li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--blue)}
+.msg{margin-top:28px;background:rgba(7,23,94,.35);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 20px;font-size:16px;max-width:520px}
+.msg b{display:block;font-size:13px;color:var(--teal);margin-bottom:4px}
+
+/* who */
+.who .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.moments{display:grid;gap:16px;list-style:none}
+.moments li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;background:var(--mist);border-radius:20px;padding:22px 24px}
+.moments .ic{width:52px;height:52px;border-radius:14px;background:var(--grad);display:grid;place-items:center}
+.moments .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.moments h3{font-size:20px}
+.moments p{font-size:16px;color:var(--muted);margin-top:4px}
+
+/* how we work */
+.how{background:var(--mist)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.principle{background:#fff;border-radius:24px;padding:34px 30px}
+.principle h3{font-size:24px;color:var(--deep)}
+.principle p{margin-top:10px;color:var(--muted);font-size:17px}
+.principle .bar{width:44px;height:5px;border-radius:5px;background:var(--grad);margin-bottom:22px}
+
+/* vision */
+.vision{background:linear-gradient(160deg,#0A192F 0%,#07175E 100%);color:#fff;position:relative;overflow:hidden}
+.vision .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative}
+.vision h3{font-size:18px;font-weight:600;color:var(--teal);letter-spacing:0}
+.vision p{margin-top:14px;font-size:clamp(24px,2.6vw,34px);line-height:1.3;font-weight:300}
+.vision .ghostmarks{opacity:.05}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.mailbox{background:var(--mist);border-radius:30px;padding:42px}
+.mailbox .label{font-size:15px;color:var(--muted)}
+.mailbox .addr{font-size:clamp(22px,2.6vw,30px);font-weight:600;color:var(--deep);word-break:break-all;margin-top:4px}
+.mailbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mailbtns a,.mailbtns button{font:inherit;font-size:15px;font-weight:600;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--deep);cursor:pointer;text-decoration:none}
+.mailbtns .copybtn{background:var(--deep);border-color:var(--deep);color:#fff}
+.mailbtns a:hover,.mailbtns button:hover{border-color:var(--blue)}
+.helper{margin-top:22px;font-size:14px;color:var(--muted)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.topics li{font-size:15px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--deep)}
+
+footer{background:var(--ink);color:#9FB0C8;padding:64px 0 48px;font-size:15px}
+footer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer img{height:40px;width:auto}
+footer .desc{margin-top:14px;max-width:26em}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .bottom{padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+
+@media (max-width:900px){
+  .nav li:not(:last-child){display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:120px;gap:28px}
+  .mark{order:-1;max-width:240px}
+  .problem .wrap,.who .wrap,.vision .wrap,.contact .wrap,.path{grid-template-columns:1fr;gap:44px}
+  .values,.contrast,.principles{grid-template-columns:1fr}
+  section{padding:84px 0}
+  .card{padding:32px}
+  .card h3{font-size:38px}
+}
+@media (max-width:520px){.chip{font-size:13px;max-width:150px;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top" aria-label="BlooMarai Solutions home"><img src="img/logo-h-light.png" alt="BlooMarai Solutions" width="560" height="151"></a>
+    <ul>
+      <li><a href="#about">About us</a></li>
+      <li><a href="#approach">Our approach</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a class="pill" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="ghostmarks" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h1>Turn your experience into intelligence. <span>Grow with confidence.</span></h1>
+        <p class="sub">Every organisation builds valuable experience through its customers, decisions and daily work. BlooMarai helps turn that experience into structured intelligence, so teams can see more clearly, operate more consistently and make confident decisions as they grow.</p>
+        <ul class="trio">
+          <li><b>Clarity</b> for everyday decisions</li>
+          <li><b>Continuity</b> as you evolve</li>
+          <li><b>Confidence</b> to move forward</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-main" href="#products">Discover Marai</a>
+          <a class="btn btn-ghost" href="#about">Get to know BlooMarai</a>
+        </div>
+      </div>
+      <div class="mark"><img src="img/mark.png" alt="" width="900" height="651"></div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="about" class="problem">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">The problem we care about</span>
+        <h2>There is no shortage of information. The challenge is making it useful.</h2>
+        <p>A customer conversation sits in an inbox. A commitment is buried in a message. A supplier update lives in a spreadsheet. Each piece matters, but someone still has to connect them, remember the context and decide what should happen next.</p>
+        <p class="big">For many business owners, that someone is always them.</p>
+        <p>BlooMarai starts with this everyday reality. We believe useful technology should reduce the effort of understanding a business, not add another layer of disconnected tools.</p>
+      </div>
+      <div class="scatter" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1CF0E3"/><stop offset="1" stop-color="#0178EE"/></linearGradient></defs>
+          <g stroke="url(#g)" stroke-width=".5" stroke-dasharray="1.6 1.6" fill="none">
+            <path d="M24 18 Q40 30 50 50"/><path d="M78 22 Q62 32 50 50"/><path d="M24 84 Q38 66 50 50"/><path d="M78 86 Q62 68 50 50"/>
+          </g>
+        </svg>
+        <div class="chip a"><small>Inbox</small>"Can you send the revised quote by Thursday?"</div>
+        <div class="chip b"><small>Message</small>"Agreed, we'll cover delivery this time."</div>
+        <div class="chip c"><small>Spreadsheet</small>Supplier price up 8% from next month</div>
+        <div class="chip d"><small>Invoice</small>INV-204 is 21 days overdue</div>
+        <div class="hub"><img src="img/mark.png" alt="" width="900" height="651"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach" class="approach">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">Our approach</span>
+        <h2>Start with the work. Build around the people doing it.</h2>
+      </div>
+      <div class="values">
+        <article class="value"><h3>Clarity</h3><p>Turning experience into structured insight that guides everyday business decisions.</p></article>
+        <article class="value"><h3>Continuity</h3><p>Ensuring organisations operate consistently, beyond individuals, turnover or rapid growth.</p></article>
+        <article class="value"><h3>Confidence</h3><p>Helping teams act decisively, supported by patterns, context and reliable intelligence.</p></article>
+      </div>
+      <p class="together">Together, these values guide how we approach intelligent systems: preserve useful context, make it easier to understand and help people put it to work. Our focus is practical support that helps people make better-informed decisions.</p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why dark">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">Why BlooMarai</span>
+        <h2>Less fragmentation. More meaningful support.</h2>
+        <p>Most tools stop one step short of being useful. We bring the pieces closer together.</p>
+      </div>
+      <div class="contrast">
+        <div class="pair">
+          <div class="was"><small>A typical tool</small>Stores a record without helping you understand why it matters.</div>
+          <div class="now"><small>Our approach</small>Information with context.</div>
+        </div>
+        <div class="pair">
+          <div class="was"><small>A typical dashboard</small>Displays a number without explaining what needs attention.</div>
+          <div class="now"><small>Our approach</small>Recommendations with reasons.</div>
+        </div>
+        <div class="pair">
+          <div class="was"><small>A typical assistant</small>Sounds confident without being grounded in the right context.</div>
+          <div class="now"><small>Our approach</small>Actions with clear control.</div>
+        </div>
+      </div>
+      <p class="after">We put this approach into practice through Marai, our digital co-founder for business owners. Feedback from real business use helps us improve what matters, without adding unnecessary complexity.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">Products</span>
+        <h2>Products built around real business work. Marai is the first.</h2>
+        <p>We focus on practical ways to help people organise information, understand their situation and move forward. Marai brings our approach into the day-to-day reality of running a business. More products will follow, built on the same foundations.</p>
+      </div>
+      <div class="path">
+        <article class="card now">
+          <span class="tag">Now in private beta</span>
+          <h3>Marai</h3>
+          <div class="tagline">Your digital co-founder.</div>
+          <p>Marai is built to organise your business information, surface what needs attention and prepare practical next steps across customers, work and money. From an enquiry that needs a response to a commitment that needs attention, it helps founders spend less effort rebuilding the picture and more time making decisions.</p>
+          <ul class="covers"><li>Customers</li><li>Commitments</li><li>Money</li><li>Opportunities</li></ul>
+          <div class="msg"><b>Example: Marai, 7:30 am</b>Good morning. Two things need you today: Al Noor is waiting on the revised quote, and INV-204 is now three weeks overdue. I've prepared both replies for you to review.</div>
+          <div class="btns"><a class="btn" href="https://maraiai.com">Discover Marai</a></div>
+        </article>
+        <article class="card next">
+          <span class="tag">Coming later</span>
+          <h3>What comes next</h3>
+          <p>Marai is our first step. The same idea, turning an organisation's experience into intelligence people can use, applies well beyond the founder's desk.</p>
+          <ul>
+            <li>Built on what we learn from real businesses using Marai</li>
+            <li>Shaped around the work, not around features</li>
+            <li>Announced here when it is ready</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section class="who" style="padding-top:0">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">Who we are building for</span>
+        <h2>For people carrying the whole business in their heads.</h2>
+        <p>Founders and small-business teams often move between customer relationships, operations, financial questions and future plans in the same day. We are interested in making those transitions easier, with tools that preserve context and make the next decision clearer.</p>
+        <p>Whatever the task, the aim is the same: practical support grounded in the information you have.</p>
+      </div>
+      <ul class="moments">
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg></span><div><h3>Following up an opportunity</h3><p>Know where the conversation stands and what you promised, before you reply.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><div><h3>Reviewing a supplier commitment</h3><p>See the terms, the dates and what has changed, in one place.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><h3>Preparing for the week ahead</h3><p>Start Monday with a clear view of what matters most.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="how">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">How we work</span>
+        <h2>Practical needs. Clear boundaries. Trust by design.</h2>
+      </div>
+      <div class="principles">
+        <article class="principle"><div class="bar"></div><h3>Practical needs</h3><p>We begin with real needs, make assumptions visible and prefer useful progress over a growing list of disconnected features.</p></article>
+        <article class="principle"><div class="bar"></div><h3>Clear boundaries</h3><p>We're clear about what a product can do today, what comes next and where human judgment remains essential.</p></article>
+        <article class="principle"><div class="bar"></div><h3>Trust by design</h3><p>We explain what information is being used, avoid unsupported claims and give people meaningful control over important decisions.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section class="vision">
+    <div class="ghostmarks" aria-hidden="true"></div>
+    <div class="wrap">
+      <div><h3>Our vision</h3><p>Shaping a future where growth is driven by intelligence and independence.</p></div>
+      <div><h3>Our mission</h3><p>Help organisations turn their experience into intelligence that strengthens decisions and supports confident, sustainable growth.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="lead">
+        <span class="kicker">Contact</span>
+        <h2>Let's talk about the work you want to make easier.</h2>
+        <p>Tell us where information gets lost, which tasks keep returning, or what you wish you could see more clearly. We welcome conversations with business owners, prospective partners and people interested in what we are building.</p>
+        <ul class="topics"><li>Marai</li><li>Partnerships</li><li>General enquiries</li></ul>
+      </div>
+      <div class="mailbox">
+        <div class="label">Write to us at</div>
+        <div class="addr" id="addr">hello@bloomarai.com</div>
+        <div class="mailbtns">
+          <button class="copybtn" type="button" id="copy">Copy address</button>
+          <a href="https://mail.google.com/mail/?view=cm&amp;to=hello@bloomarai.com&amp;su=Hello%20BlooMarai" target="_blank" rel="noopener">Open in Gmail</a>
+          <a href="https://outlook.office.com/mail/deeplink/compose?to=hello@bloomarai.com&amp;subject=Hello%20BlooMarai" target="_blank" rel="noopener">Open in Outlook</a>
+          <a href="mailto:hello@bloomarai.com?subject=Hello%20BlooMarai">Email app</a>
+        </div>
+        <p class="helper">Tell us a little about your business and what you'd like to discuss, and we'll direct it to the right place. Please don't include passwords, payment details or confidential customer records.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img src="img/logo-h-light.png" alt="BlooMarai Solutions" width="560" height="151">
+        <p class="desc">Intelligence for clarity, continuity and confident growth.</p>
+      </div>
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://maraiai.com">Marai</a></li>
+        <li><a href="privacy.html">Website privacy</a></li>
+        <li><a href="https://maraiai.com/privacy.html">Marai Privacy Notice</a></li>
+        <li><a href="mailto:hello@bloomarai.com">hello@bloomarai.com</a></li>
+      </ul>
+    </div>
+    <div class="bottom">
+      <span>&copy; <span id="yr">2026</span> Bloomarai Solutions Limited. Masdar City Free Zone, Abu Dhabi, UAE.</span>
+      <span>This site uses no cookies or tracking.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('copy').addEventListener('click',function(){
+  var b=this,t=document.getElementById('addr').textContent;
+  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy address'},1800)};
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){prompt('Copy this address:',t)})}else{prompt('Copy this address:',t)}
+});
+</script>
+</body>
+</html>
